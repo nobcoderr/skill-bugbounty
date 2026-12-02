@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "package_version": "2026.11.14-control-bypass-variation-engine-v1",
+  "package_version": "2026.12.01-consensus-upgrade-invariant-hunter-v1",
   "classification": "CURATOR_ONLY_DEVELOPMENT_LINEAGE_EXCLUSION",
   "auditor_auto_load": false,
   "sources": [

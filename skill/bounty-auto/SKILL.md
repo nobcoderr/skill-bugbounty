@@ -49,6 +49,9 @@ Read these before testing:
 12. `payload-forge`
 13. `payloadsallthethings`
 14. `oss-scanner` when the target is a GitHub or open-source repository
+15. `consensus-upgrade-invariant-hunter` when the source surface contains a
+    consensus/validator migration, repair or synchronization protocol,
+    authenticated tree proof, or feature-gated ownership transition
 
 Then follow them. Program policy still wins over this skill.
 
@@ -105,6 +108,9 @@ Spawn these without being asked, one question each:
   finish the current asset before rotating to the next official scope
 - `generalPurpose` using `oss-scanner/agents/oss-source-auditor.md` when the
   in-scope asset is a GitHub or open-source repository
+- the companion roles from `consensus-upgrade-invariant-hunter` when source
+  evidence shows a protocol migration, legacy/new lifecycle boundary, proof
+  depth/domain check, or poisoned retry/recovery state
 - `hunt-severity-climb` as soon as a candidate is technically valid
 - `generalPurpose` using `hunt-terminal-verdict/agents/verdict-lock.md`
   before any user-facing audit conclusion

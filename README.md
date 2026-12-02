@@ -15,6 +15,12 @@ Semua tugas keamanan wajib dimulai dari `skill/mandatory-auto-router/SKILL.md`. 
 - Kata umum seperti `agent`, `token`, `service`, `browser`, `package`, `oracle`, `node`, atau `workflow` tidak cukup untuk mengaktifkan specialist. Out-of-scope evidence selalu menang; sinyal yang belum cukup tetap **DEFERRED**.
 - Skill bahasa dipilih dari file, manifest, dependency, build system, runtime import, dan native boundary yang benar-benar ditemukan.
 - Prompt, reference, worksheet, dan safety protocol pendamping otomatis dimuat saat skill terkait aktif.
+- Untuk upgrade consensus/validator, migrasi feature-gated, repair atau
+  synchronization, dan authenticated-tree proof, router mengaktifkan
+  `consensus-upgrade-invariant-hunter`: petakan before/transition/after,
+  uji lifecycle producer-consumer lama/baru serta exact proof depth/domain,
+  lalu buktikan impact, retry, restart/recovery, dan respons sistem dengan
+  reproducer lokal yang aman.
 - Script di `automation/` dapat dipilih otomatis sebagai resource, tetapi **tidak pernah dijalankan otomatis**. Eksekusi aktif tetap memerlukan izin eksplisit, scope, allowlist, rate limit, abort condition, dan cleanup.
 - Seluruh file `SKILL.md` memiliki kontrak bootstrap balik ke router, sehingga memulai dari skill spesialis tetap mengaktifkan routing global.
 - Gunakan `python automation/validate-auto-routing.py` untuk membuktikan tidak ada skill atau artifact pendukung yang orphan.

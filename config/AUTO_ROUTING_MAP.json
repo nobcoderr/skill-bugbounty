@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "package_version": "2026.11.21-payload-forge-patt-v1",
+  "package_version": "2026.12.01-consensus-upgrade-invariant-hunter-v1",
   "policy": {
     "research_posture": "AUTHORIZED_OFFENSIVE_RED_TEAM_FIRST",
     "model_agnostic_posture": true,
@@ -3793,6 +3793,49 @@
         "skill/discovery-trail/SKILL.md",
         "skill/discovery-trail/agents/openai.yaml",
         "skill/discovery-trail/references/trace-template.md"
+      ]
+    },
+    "consensus-upgrade-invariant-hunter": {
+      "mode": "conditional",
+      "tags": [
+        "source",
+        "consensus",
+        "protocol-upgrade",
+        "migration",
+        "merkle-proof",
+        "validator-client",
+        "distributed-systems"
+      ],
+      "triggers": [
+        "consensus upgrade",
+        "protocol migration",
+        "validator migration",
+        "feature gated consensus",
+        "legacy producer",
+        "old producer new consumer",
+        "unread queue",
+        "channel drain",
+        "merkle proof length",
+        "proof depth",
+        "internal node proof",
+        "block repair",
+        "poisoned retry state",
+        "alpenglow",
+        "towerbft",
+        "fecsetroot"
+      ],
+      "companions": [
+        "skill/consensus-upgrade-invariant-hunter/SKILL.md",
+        "skill/consensus-upgrade-invariant-hunter/agents/openai.yaml",
+        "skill/consensus-upgrade-invariant-hunter/agents/verifiable-system-explainer.md",
+        "skill/consensus-upgrade-invariant-hunter/agents/migration-lifecycle-auditor.md",
+        "skill/consensus-upgrade-invariant-hunter/agents/proof-completeness-auditor.md",
+        "skill/consensus-upgrade-invariant-hunter/agents/evidence-council.md",
+        "skill/consensus-upgrade-invariant-hunter/references/consensus-upgrade-method.md",
+        "skill/consensus-upgrade-invariant-hunter/references/idea-ledger-template.md",
+        "skill/oss-scanner/SKILL.md",
+        "skill/target-system-model/SKILL.md",
+        "skill/finding-validator/SKILL.md"
       ]
     },
     "target-system-model": {

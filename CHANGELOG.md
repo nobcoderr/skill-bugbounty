@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026.12.01 — Consensus upgrade invariant hunter
+
+- Added conditional `consensus-upgrade-invariant-hunter` for authorized
+  validator/client migrations, repair and synchronization paths, feature-gated
+  ownership transitions, and authenticated-tree proof validation.
+- Added verifiable system explanation, migration-lifecycle, proof-completeness,
+  and evidence-council companion roles plus an evidence-backed ideas ledger.
+- Added a network-free validator requiring separate locate, test, impact, and
+  system-response evidence before a candidate can become `VALIDATED`.
+- Integrated the skill with `bounty-auto`, `oss-scanner`, the global routing
+  map, autoload documentation, and agent policy. Public Alpenglow cases remain
+  prior-art shapes and never authorize public-network testing.
+- Bumped the package to
+  `2026.12.01-consensus-upgrade-invariant-hunter-v1`.
+
 ## 2026.11.14 — Control bypass variation engine
 
 - Added conditional `control-bypass-variation-engine`: from one blocked

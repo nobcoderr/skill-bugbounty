@@ -23,6 +23,10 @@ Upstream: `https://github.com/anthropics/oss-scanner`
 3. Land a harmless reproducer. Hand hits to `finding-validator` then
    `hunt-severity-climb`.
 4. Also fire `corpus-writeup-transfer` and `expert-source-code-bug-hunter`.
+5. If the repository implements a consensus/client upgrade, feature-gated
+   migration, repair/synchronization protocol, or authenticated tree proof,
+   automatically load `consensus-upgrade-invariant-hunter`. Use its lifecycle
+   and proof-completeness lanes before calling the source audit exhausted.
 
 Spawn `agents/oss-source-auditor.md` for one repo.
 
