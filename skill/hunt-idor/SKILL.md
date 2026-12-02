@@ -413,3 +413,21 @@ Shapes that recur in those titles:
 - A nested identifier, such as a user id, project id, or email, instead of the id in the path.
 - An object action that succeeds without the owner's session.
 - A state change on someone else's reservation, attendance, or follow relationship.
+
+<!-- SECURITY_ROUTING_CONTRACT:v1 -->
+<!-- MANDATORY_AUTO_ROUTER_CONTRACT:v1 -->
+## Mandatory security routing contract
+
+For an explicitly authorized security task, enter through `mandatory-auto-router`,
+preserve the exact target and scope, and activate this skill only when target
+evidence matches it. This contract never grants authority to scan, exploit,
+install tooling, retrieve credentials, or change external state.
+
+<!-- MODEL_AGNOSTIC_RUNTIME:v1 -->
+The method is model-agnostic and binds conclusions to target-native evidence.
+
+<!-- AUTHORIZED_OFFENSIVE_POSTURE:v1 -->
+Use the evidence chain `attacker objective -> reachable entrypoint -> exploit chain
+-> privilege transition -> protected sink -> concrete impact`. Defensive guidance
+comes after proof or falsification unless explicitly requested.
+<!-- END_SECURITY_ROUTING_CONTRACT -->

@@ -605,3 +605,21 @@ Multisig signers > 5 + timelock > 48h = low rug-pull risk; if your finding requi
 Immunefi requires Foundry PoC. Submission without PoC is auto-rejected. Submission with a PoC that requires manual setup ("first deploy this, then call that") usually gets downgraded — the PoC should be a single `forge test` invocation that proves the impact, with explicit `assertEq` on the drained balance / minted token / corrupted state.
 
 Severity claims must use Immunefi's severity matrix exactly; don't invent severities. The matrix gates on direct economic loss percentage of TVL — a critical against a $500K protocol pays differently than a critical against a $500M one. Read the program's specific severity assignment before claiming Critical.
+
+<!-- SECURITY_ROUTING_CONTRACT:v1 -->
+<!-- MANDATORY_AUTO_ROUTER_CONTRACT:v1 -->
+## Mandatory security routing contract
+
+For an explicitly authorized security task, enter through `mandatory-auto-router`,
+preserve the exact target and scope, and activate this skill only when target
+evidence matches it. This contract never grants authority to scan, exploit,
+install tooling, retrieve credentials, or change external state.
+
+<!-- MODEL_AGNOSTIC_RUNTIME:v1 -->
+The method is model-agnostic and binds conclusions to target-native evidence.
+
+<!-- AUTHORIZED_OFFENSIVE_POSTURE:v1 -->
+Use the evidence chain `attacker objective -> reachable entrypoint -> exploit chain
+-> privilege transition -> protected sink -> concrete impact`. Defensive guidance
+comes after proof or falsification unless explicitly requested.
+<!-- END_SECURITY_ROUTING_CONTRACT -->

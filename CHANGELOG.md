@@ -1,19 +1,14 @@
 # Changelog
 
-## 2026.12.01 — Consensus upgrade invariant hunter
+## 2026.12.02 — Transactional capability factory
 
-- Added conditional `consensus-upgrade-invariant-hunter` for authorized
-  validator/client migrations, repair and synchronization paths, feature-gated
-  ownership transitions, and authenticated-tree proof validation.
-- Added verifiable system explanation, migration-lifecycle, proof-completeness,
-  and evidence-council companion roles plus an evidence-backed ideas ledger.
-- Added a network-free validator requiring separate locate, test, impact, and
-  system-response evidence before a candidate can become `VALIDATED`.
-- Integrated the skill with `bounty-auto`, `oss-scanner`, the global routing
-  map, autoload documentation, and agent policy. Public Alpenglow cases remain
-  prior-art shapes and never authorize public-network testing.
-- Bumped the package to
-  `2026.12.01-consensus-upgrade-invariant-hunter-v1`.
+- Extended `capability-gap-skill-builder` with deterministic inventory and the
+  `REUSE / EXTEND / CREATE / NO_SKILL / NEEDS_AUTH` decision boundary.
+- Added `capability-factory` to transactionally create at most one reviewed
+  implicit skill bundle with an optional distinct agent and falsifiable
+  methodology, conditional routing, validation, audit ledger, and rollback.
+- Added negative controls for tooling and authority gaps plus an ephemeral
+  install/validate/rollback smoke path.
 
 ## 2026.11.14 — Control bypass variation engine
 

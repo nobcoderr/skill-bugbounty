@@ -1558,3 +1558,21 @@ Then in Claude Code, this skill loads automatically when you ask about bug bount
 - **`offensive-osint`** — When the operational arsenal (probes, regexes, wordlists) needs a tool to execute it. Workflow primitive: `offensive-osint` provides the regex / probe; this skill provides the local trufflehog / jhaddix / SecLists clone that runs it.
 - **`security-arsenal`** — When the payload library needs a tool to fire payloads at scale. Workflow primitive: `security-arsenal` is the payload syntax; this skill names the ffuf / dalfox / ghauri install that delivers them.
 - **`bb-methodology`** — When Phase 1 (Recon) or Phase 3 (Discovery) needs tooling routed. Workflow primitive: `bb-methodology`'s "Tool Routing by Phase" table is general; this skill resolves the abstract tool names to concrete local paths.
+
+<!-- SECURITY_ROUTING_CONTRACT:v1 -->
+<!-- MANDATORY_AUTO_ROUTER_CONTRACT:v1 -->
+## Mandatory security routing contract
+
+For an explicitly authorized security task, enter through `mandatory-auto-router`,
+preserve the exact target and scope, and activate this skill only when target
+evidence matches it. This contract never grants authority to scan, exploit,
+install tooling, retrieve credentials, or change external state.
+
+<!-- MODEL_AGNOSTIC_RUNTIME:v1 -->
+The method is model-agnostic and binds conclusions to target-native evidence.
+
+<!-- AUTHORIZED_OFFENSIVE_POSTURE:v1 -->
+Use the evidence chain `attacker objective -> reachable entrypoint -> exploit chain
+-> privilege transition -> protected sink -> concrete impact`. Defensive guidance
+comes after proof or falsification unless explicitly requested.
+<!-- END_SECURITY_ROUTING_CONTRACT -->

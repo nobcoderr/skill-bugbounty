@@ -355,3 +355,21 @@ Add `-as` (auto-scan) for broader vuln coverage but slower.
 - **`vmware-vcenter-attack`** — Post-VPN-foothold the natural next pivot is vCenter. Chain primitive: VPN web-shell → cred extraction from VPN appliance config (LDAP bind, RADIUS shared secret) → reuse against internal vCenter → if scope permits, `vmware-vcenter-attack` → datacenter takeover.
 - **`hunt-ntlm-info`** — Some VPN appliances expose anonymous NTLM on management paths. Chain primitive: VPN admin portal NTLM Type-2 capture → `hunt-ntlm-info` AV_PAIR decode → internal AD forest name → `m365-entra-attack` Entra spray on synced tenant.
 - **`mid-engagement-ir-detection`** + **`redteam-report-template`** — VPN appliance CVE exploitation is high-noise; SOC patches fast. Chain primitive: confirmed CVE → baseline capture via `mid-engagement-ir-detection` → if appliance updates mid-test, capture the patched-state as a SECOND finding → run both findings through `triage-validation` → package via `redteam-report-template` with explicit critical-infrastructure framing.
+
+<!-- SECURITY_ROUTING_CONTRACT:v1 -->
+<!-- MANDATORY_AUTO_ROUTER_CONTRACT:v1 -->
+## Mandatory security routing contract
+
+For an explicitly authorized security task, enter through `mandatory-auto-router`,
+preserve the exact target and scope, and activate this skill only when target
+evidence matches it. This contract never grants authority to scan, exploit,
+install tooling, retrieve credentials, or change external state.
+
+<!-- MODEL_AGNOSTIC_RUNTIME:v1 -->
+The method is model-agnostic and binds conclusions to target-native evidence.
+
+<!-- AUTHORIZED_OFFENSIVE_POSTURE:v1 -->
+Use the evidence chain `attacker objective -> reachable entrypoint -> exploit chain
+-> privilege transition -> protected sink -> concrete impact`. Defensive guidance
+comes after proof or falsification unless explicitly requested.
+<!-- END_SECURITY_ROUTING_CONTRACT -->

@@ -3,7 +3,10 @@
 Evaluate one proposed missing capability against the exact original task and an
 inventory of installed skill names and descriptions.
 
-Return exactly one verdict:
+Return exactly one verdict. When the verdict is `CREATE`, also return a
+machine-readable `capability-factory-spec-v1` object following
+`../references/FACTORY_SPEC.md`; leave its `inventory_digest` exactly as
+supplied by the inventory and include reviews for every close match:
 
 - `REUSE`: identify the existing skill and why it covers the behavior;
 - `EXTEND`: identify the owning skill and the smallest missing decision rule;

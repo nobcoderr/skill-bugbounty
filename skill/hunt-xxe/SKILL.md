@@ -437,3 +437,21 @@ Shapes that remain after the exclusion:
 - A voice or message gateway that parses XML from the caller.
 - An XML parser that fetches an external reference. The card is the fetch or the file read, proved within the program's allowed method.
 - Drop a title whose only claim is that `xmlrpc.php` is enabled, or that the parser could be used for resource exhaustion.
+
+<!-- SECURITY_ROUTING_CONTRACT:v1 -->
+<!-- MANDATORY_AUTO_ROUTER_CONTRACT:v1 -->
+## Mandatory security routing contract
+
+For an explicitly authorized security task, enter through `mandatory-auto-router`,
+preserve the exact target and scope, and activate this skill only when target
+evidence matches it. This contract never grants authority to scan, exploit,
+install tooling, retrieve credentials, or change external state.
+
+<!-- MODEL_AGNOSTIC_RUNTIME:v1 -->
+The method is model-agnostic and binds conclusions to target-native evidence.
+
+<!-- AUTHORIZED_OFFENSIVE_POSTURE:v1 -->
+Use the evidence chain `attacker objective -> reachable entrypoint -> exploit chain
+-> privilege transition -> protected sink -> concrete impact`. Defensive guidance
+comes after proof or falsification unless explicitly requested.
+<!-- END_SECURITY_ROUTING_CONTRACT -->

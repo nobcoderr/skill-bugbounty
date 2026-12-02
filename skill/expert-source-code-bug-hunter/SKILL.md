@@ -26,6 +26,8 @@ Operate as a senior authorized security researcher, not a scanner narrator. Ever
 
 Inventory entrypoints, routers/controllers/resolvers, parsers, validators, domain services, repositories, caches, queues, workers, policy engines, crypto/signature layers, privileged helpers, build scripts, package manifests, release workflows, generated code, and platform-specific implementations.
 
+When the authorized target is a GitHub or other open-source repository, follow `oss-scanner` without being asked. Use the local `anthropics/oss-scanner` clone. Do not enroll a third-party project.
+
 ## Codex CLI discovery and verification separation
 
 Use independent Codex CLI passes for architecture/security-model mapping, discovery, semi-triage, release reachability, prior art, end-to-end trace, final judgment, and human reproduction. Discovery output remains hypothesis-only and starts at `CODE_DERIVED_HYPOTHESIS` in schema v8. Every survivor must explicitly record attacker condition, server condition, and security impact using `config/CODEX_CLI_CANDIDATE_SCHEMA.json`.

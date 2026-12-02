@@ -1,6 +1,6 @@
 ---
 name: valid-bug-hunt
-description: "Run an authorized bug bounty hunt across every in-scope asset. Prioritize critical, then high, medium, and low. Require an end-to-end PoC and STRONG triager-proof evidence, check the official program docs, and reject duplicates, theoretical, N/A, informative, and by-design leads. Use parallel falsifiable agents, Hermes review, Burp, and local tools without asking for another confirmation."
+description: "Use on an official bug bounty program the user named. Cover each in-scope asset and require a complete, current, non-duplicate demonstration before a report is ready."
 ---
 
 # Valid bug hunt
@@ -164,3 +164,21 @@ A lane with no survivor is `KILLED`, not a hunt close. Follow
 `hunt-terminal-verdict`: do not tell the user `NO VALID FINDING` or
 `REPORT_READY` while todos, assets, or child agents are still working.
 One terminal kesimpulan, after `HUNT_CLOSED=YES`, like Codex CLI.
+
+<!-- SECURITY_ROUTING_CONTRACT:v1 -->
+<!-- MANDATORY_AUTO_ROUTER_CONTRACT:v1 -->
+## Mandatory security routing contract
+
+For an explicitly authorized security task, enter through `mandatory-auto-router`,
+preserve the exact target and scope, and activate this skill only when target
+evidence matches it. This contract never grants authority to scan, exploit,
+install tooling, retrieve credentials, or change external state.
+
+<!-- MODEL_AGNOSTIC_RUNTIME:v1 -->
+The method is model-agnostic and binds conclusions to target-native evidence.
+
+<!-- AUTHORIZED_OFFENSIVE_POSTURE:v1 -->
+Use the evidence chain `attacker objective -> reachable entrypoint -> exploit chain
+-> privilege transition -> protected sink -> concrete impact`. Defensive guidance
+comes after proof or falsification unless explicitly requested.
+<!-- END_SECURITY_ROUTING_CONTRACT -->

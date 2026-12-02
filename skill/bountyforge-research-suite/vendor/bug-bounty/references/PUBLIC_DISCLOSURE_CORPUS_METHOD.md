@@ -1,7 +1,8 @@
 # Multi-Source Public Disclosure Corpus Method
 
 Use this method to learn from the public reports indexed by Google Bug Hunters,
-Disclosure Index, Bug Bounty Daily, and RedLimit BBRD without turning the
+Disclosure Index, Bug Bounty Daily, RedLimit BBRD, and the local HackenProof
+public-disclosure adapter without turning the
 agent prompt into a multi-thousand-report archive or mistaking historical
 write-ups for current target evidence.
 
@@ -73,6 +74,19 @@ write-ups for current target evidence.
   cookies, and the reviewer should keep the HAR local and delete it after a
   successful import.
 
+### HackenProof public disclosures
+
+- Use the local adapter at
+  `../../../scripts/hackenproof_public_corpus.py` and follow
+  [`HACKENPROOF_PUBLIC_DISCLOSURE_METHOD.md`](../../../references/HACKENPROOF_PUBLIC_DISCLOSURE_METHOD.md).
+- Inventory ordinary programs and audits, including zero-report programs, and
+  follow every disclosed-report collection to its terminal page.
+- Accept a report only after its detail API is readable in a fresh request with
+  no cookies or authorization header. Retain only fields allowed by its public
+  `visibility_params`.
+- Store metadata only. Do not mirror prose, comments, participants,
+  attachments, authenticated-only fields, or browser session state.
+
 ## Two-tier learning model
 
 ### Tier A: searchable metadata
@@ -137,6 +151,9 @@ SQLite; reasoning context stays narrow.
 ```bash
 # Refresh all automatically accessible public sources
 python3 scripts/public_disclosure_corpus.py sync
+
+# Refresh HackenProof's anonymously readable disclosed-report metadata
+python3 ../../../scripts/hackenproof_public_corpus.py sync
 
 # Import an authorized RedLimit JSON/CSV/HAR export (no login or anti-bot bypass)
 python3 scripts/public_disclosure_corpus.py import-redlimit \

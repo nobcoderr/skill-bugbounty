@@ -64,7 +64,10 @@ IMPACT_FREE = tuple(
         r"\bweak (?:ssl |tls )?cipher\b",
     )
 )
-LINK = re.compile(r"\[([^\]]*)\]\(([^)]+)\)")
+# The visible title can itself contain balanced square brackets (for example a
+# parameter named ``countryFilter[]``).  Anchor the Markdown link and make the
+# label greedy so the final ``](...)`` delimiter wins.
+LINK = re.compile(r"^\[(.*)\]\(([^()]*)\)$")
 BOUNTY = re.compile(r"[\d.]+")
 VALID_SKILLS = {skill for skill, _ in RULES} | {"hunt-misc"}
 

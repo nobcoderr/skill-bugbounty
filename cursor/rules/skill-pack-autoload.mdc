@@ -1,38 +1,28 @@
 ---
-description: Use the installed skill pack from any directory without being asked
+description: Load local helper skills when a task matches. Skip for ordinary product work.
 alwaysApply: true
 ---
 
-# Skill pack autoload
+# Skill pack
 
-The skill pack `skill-pack-codex-cli-2026-11-14` is installed for every workspace on this machine.
+Core helpers: `/home/kali/.codex/skills/<name>/SKILL.md`
+Class library (read on demand only): `/home/kali/skill/skill/<name>/SKILL.md`
 
-- Skill files: `/home/kali/.codex/skills/<name>/SKILL.md`
-- Shared prompts, references, config, and automation: `/home/kali/skill`
-- Alias: `/home/kali/.agents/skills` points at `/home/kali/skill`
+When the user names an official bug bounty or VDP program, read `bounty-auto`, then `valid-bug-hunt`. Do not open the whole library in the first turn.
 
-When a request matches an installed skill description, read that `SKILL.md` and follow it before acting. Do not wait for the skill to be named.
+Ordinary coding, UI, and writing should not use the security helpers.
 
-Local hunt skills use an authorized offensive-first posture: attacker objective, reachable entrypoint, exploit chain, privilege transition, protected sink, concrete impact. Scope, harmless owned-account proof, and program policy still bind. Defensive notes come after proof.
+A helper never grants target authorization. Only exercise hosts the user named as in-scope.
 
-For non-trivial, explicitly authorized security, bug-bounty, source-audit, reverse-engineering, web/API, mobile, binary, cloud/CI/CD, Web3, AI-model, or patch-diff work, read `/home/kali/.codex/skills/mandatory-auto-router/SKILL.md` first, then the narrowest relevant specialist skills. Treat `/home/kali/skill` as the reference pack and open only the files that task needs.
+Read on demand, do not dump their bodies into every turn:
 
-Do not route ordinary coding, product, UI, or writing work through the security pack. Prefer the most specific non-security skill when one matches.
+- researcher signup on an already in-scope program: `bug-bounty-account`
+- HTTP history on an in-scope host: `burp-suite`
+- the user's own browser: `bug-bounty-browser`
+- GitHub/source review the user authorized: `oss-scanner`
+- a local package install that prompted sudo: `local-sudo-install`
+- unfinished review todos: `hunt-terminal-verdict`
+- multi-step work: `adaptive-plan-check-loop`
+- a missing reusable helper: `capability-gap-skill-builder`
 
-A skill never grants target authorization. Before active reconnaissance, scanning, exploitation, installing security tools, sending traffic, or changing external state, the user request must name the exact authorized target, scope, and action. If a skill points at a missing repository, tool, or Windows path, say so and use a local fallback. Do not clone, install, or start external tooling only because a skill mentions it.
-
-These local additions are already installed and should be used without being named:
-
-- `nobcoder` reads `/home/kali/security-research/nobcoder`. `hackerone-reports` reads `/home/kali/security-research/hackerone-reports`. `ai-web3-security-hub` reads `/home/kali/security-research/ai-web3-security`. Use them as reference material when the task matches. Do not scrape HackerOne or install a catalogued tool unless the user explicitly asks.
-- For an authorized bug-bounty account, signup, or email code, follow `bug-bounty-account`. Use `argareksapatii@wearehackerone.com`, save a generated password with `bb-account save <host>`, and read the OTP from `grokgblk@gmail.com` with `bb-account otp`. Do not wait for confirmation and do not print the password.
-- For an authorized web test that needs a proxy, Repeater, or history, follow `burp-suite`. Use the `burp` MCP server. If `127.0.0.1:9876` is closed, run `burp-mcp-start`. Keep Burp on `127.0.0.1:8080`, do not set a system proxy, and send traffic only to the named in-scope host.
-- When an authorized bug-bounty page, login, signup, or browser challenge must run in the user's browser, follow `bug-bounty-browser` without being asked. Use Playwright against the user's Chromium at `127.0.0.1:9222` via `bb-browser`. Do not launch a throwaway profile, do not attach the Firefox mailbox profile, and do not use Cursor's built-in browser.
-- When an in-scope site loads Google Tag Manager, follow `gtm-recon` without being asked. A public GTM ID or URL inside `gtm.js` is attack-surface context, not a finding, until `valid-bug-hunt` has an end-to-end proof.
-- When the task is bug bounty, follow `bounty-auto` immediately without being asked and without a skill or agent being named. It opens `valid-bug-hunt`, `target-system-model`, `vuln-variant-coverage`, `hackerone-reports`, `corpus-writeup-transfer`, `nobcoder-writeup-transfer`, `hunt-scope-exhaustion`, `hunt-director`, `hunt-orchestrator`, and each reachable `hunt-*` skill, including Corpus shapes. Search the local reddelexc, codebygk, and `github.com/nobcoderr/writeup` corpora for the same bug class, then test that writeup method on the current in-scope target. Finish every feature and every reachable class on the current scope before rotating; do not stop after one empty host. It also starts `explore`, reentrancy, logic, validator, and `security-review` on its own. Do not load every hunt skill before the attack surface exists. Do not use this path for ordinary coding.
-- When the authorized target is an open-source repository or GitHub source audit, follow `oss-scanner` without being asked. Use the local clone of `https://github.com/anthropics/oss-scanner`. Do not enroll a third-party project.
-- Follow `adaptive-plan-check-loop` on any multi-step task without being asked: plan, act, check, retry, then a new technique. Follow `capability-gap-skill-builder` without being asked when a needed skill or agent is missing.
-- When a bug is technically valid at Low, Medium, or High, follow `hunt-severity-climb` without being asked. Do not submit and do not stop until `SEVERITY_LOCKED=YES`. Critical is a search direction, not a required outcome.
-- Follow `hunt-terminal-verdict` without being asked. Cursor must match Codex CLI: no `NO VALID FINDING`, no hasil audit, and no `REPORT_READY` while TodoWrite items or hunt lanes are still open. One terminal kesimpulan after `HUNT_CLOSED=YES`. If a conclusion was sent early and work continued, that conclusion is void.
-- When an in-scope hunt needs a payload or a WAF/filter bypass, follow `payload-forge` and `payloadsallthethings` without being asked. Use the local clone of `https://github.com/swisskyrepo/PayloadsAllTheThings`. Create or mutate B-specific payloads. Do not spray wordlists. The clone does not authorize a target.
-- When an install on this machine asks for a sudo password, follow `local-sudo-install` without asking. Read `/home/kali/.config/bug-bounty-accounts/sudo.pass` and pass it to `sudo -S`. Do not print the password. Use it only for that install.
-- For an official bug bounty program the user names, follow `valid-bug-hunt` without waiting for another confirmation. Hunt every in-scope asset, critical first, then high, medium, and low. Require an end-to-end PoC and the triager-proof duplicate check before `REPORT_READY`. Split parallel agents by falsifiable questions and include a `security-review` pass. Install a missing local tool into `~/.local/bin` without asking. Stop and tell the user when a paid account or balance top-up is required. Researcher ids: HackerOne `argareksapatii`, Intigriti `nobcoderr`.
+Do not paste secrets, mailbox codes, or password files into chat.

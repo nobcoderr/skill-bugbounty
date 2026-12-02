@@ -3,6 +3,7 @@
 from __future__ import annotations
 import hashlib, json, re, sys
 from pathlib import Path
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 errors = []
@@ -92,11 +93,14 @@ for key, expected in {
         errors.append(f"invalid routing policy {key}: expected {expected!r}, got {policy.get(key)!r}")
 
 valid_modes = {"always", "conditional"}
+valid_contract_profiles = {"security", "utility", "reporting"}
 for name, route in data.get("skill_routes", {}).items():
     if route.get("mode") not in valid_modes:
         errors.append(f"invalid skill route mode for {name}: {route.get('mode')!r}")
     if route.get("mode") == "conditional" and not route.get("triggers"):
         errors.append(f"conditional route has no triggers: {name}")
+    if route.get("contract_profile") not in valid_contract_profiles:
+        errors.append(f"invalid or missing contract profile for {name}: {route.get('contract_profile')!r}")
 expected_always = sorted(name for name, route in data.get("skill_routes", {}).items() if route.get("mode") == "always")
 if sorted(data.get("always_active_skills", [])) != expected_always:
     errors.append("always_active_skills does not match routes marked always")
@@ -385,8 +389,8 @@ unmapped_skills = sorted(set(skills) - set(routed))
 extra_routes = sorted(set(routed) - set(skills))
 if unmapped_skills or extra_routes:
     errors.append(f"skill coverage mismatch missing={unmapped_skills} extra={extra_routes}")
-if len(skills) != 84 or len(routed) != 84:
-    errors.append(f"expected 84 installed and routed skills, got installed={len(skills)} routed={len(routed)}")
+if not skills:
+    errors.append("no installed skills discovered")
 orch_skill = skill_files.get("codex-cli-multi-agent-audit-orchestrator")
 if orch_skill is None:
     errors.append("missing installed skill: codex-cli-multi-agent-audit-orchestrator")
@@ -617,30 +621,41 @@ manual_activation_required = sorted(
     | ({"authorized-security-autopilot"} if data.get("skill_routes", {}).get("authorized-security-autopilot", {}).get("mode") != "always" else set())
 )
 
+reporting_trigger_terms = {
+    "validated finding", "report ready", "report-ready", "report writing",
+    "write bug bounty report", "submission review", "triage validated",
+}
+allowed_frontmatter_keys = {"allowed-tools", "description", "license", "metadata", "name"}
 for name in skills:
     p = skill_files[name]
     text = p.read_text(encoding="utf-8")
-    if "MANDATORY_AUTO_ROUTER_CONTRACT:v1" not in text:
-        errors.append(f"missing router contract: {p.relative_to(ROOT)}")
-    if name != "mandatory-auto-router" and "mandatory auto-router" not in text.split("---", 2)[1].lower():
-        errors.append(f"frontmatter description does not advertise router bootstrap: {p.relative_to(ROOT)}")
-    prohibited_skill_terms = ("writeup", "write-up", "report-writer", "report_writer", "submission-writer")
-    if any(term in name.lower() for term in prohibited_skill_terms):
-        errors.append(f"prohibited writing/report skill present: {name}")
+    route = data.get("skill_routes", {}).get(name, {})
+    profile = route.get("contract_profile")
     if not text.startswith("---\n") or "\n---\n" not in text[4:]:
         errors.append(f"invalid frontmatter boundary: {p.relative_to(ROOT)}")
     if not re.search(r"^name:\s*", text, re.M) or not re.search(r"^description:\s*", text, re.M):
         errors.append(f"missing frontmatter keys: {p.relative_to(ROOT)}")
-    if "AUTHORIZED_OFFENSIVE_POSTURE:v1" not in text:
-        errors.append(f"missing authorized offensive posture: {p.relative_to(ROOT)}")
-    if "MODEL_AGNOSTIC_RUNTIME:v1" not in text:
-        errors.append(f"missing model-agnostic runtime contract: {p.relative_to(ROOT)}")
-    if "attacker objective -> reachable entrypoint -> exploit chain" not in text:
-        errors.append(f"offensive posture lacks attack-path sequence: {p.relative_to(ROOT)}")
-    if "offensive-first posture" not in text.split("---", 2)[1].lower():
-        errors.append(f"frontmatter description lacks offensive-first default: {p.relative_to(ROOT)}")
-    if "model-agnostic" not in text.lower() and "not to Codex" not in text:
-        errors.append(f"skill does not declare model-agnostic runtime: {p.relative_to(ROOT)}")
+    else:
+        try:
+            frontmatter = yaml.safe_load(text.split("---", 2)[1]) or {}
+            extra_keys = sorted(set(frontmatter) - allowed_frontmatter_keys)
+            if extra_keys:
+                errors.append(f"unsupported frontmatter keys {extra_keys}: {p.relative_to(ROOT)}")
+        except Exception as exc:
+            errors.append(f"invalid frontmatter YAML {p.relative_to(ROOT)}: {exc}")
+    if profile == "security":
+        if "MANDATORY_AUTO_ROUTER_CONTRACT:v1" not in text:
+            errors.append(f"missing router contract: {p.relative_to(ROOT)}")
+        if "AUTHORIZED_OFFENSIVE_POSTURE:v1" not in text:
+            errors.append(f"missing authorized offensive posture: {p.relative_to(ROOT)}")
+        if "MODEL_AGNOSTIC_RUNTIME:v1" not in text:
+            errors.append(f"missing model-agnostic runtime contract: {p.relative_to(ROOT)}")
+        if "attacker objective -> reachable entrypoint -> exploit chain" not in text:
+            errors.append(f"offensive posture lacks attack-path sequence: {p.relative_to(ROOT)}")
+    elif profile == "reporting":
+        trigger_text = {str(item).lower() for item in route.get("triggers", [])}
+        if route.get("mode") != "conditional" or not (trigger_text & reporting_trigger_terms):
+            errors.append(f"reporting skill is not evidence-gated: {name}")
 
 prompt_files = sorted((ROOT / "prompts").glob("*.md"))
 for p in prompt_files:
@@ -655,6 +670,10 @@ agent_files = sorted(
     if "vendor" not in p.relative_to(ROOT).parts
 )
 for p in agent_files:
+    parts = p.relative_to(ROOT).parts
+    owner = parts[1] if parts and parts[0] == "skill" and len(parts) > 1 else parts[0]
+    if data.get("skill_routes", {}).get(owner, {}).get("contract_profile") != "security":
+        continue
     text = p.read_text(encoding="utf-8")
     if "default_prompt:" not in text:
         errors.append(f"agent metadata has no default prompt: {p.relative_to(ROOT)}")
@@ -675,14 +694,12 @@ actual_support = sorted(
     + [rel for rel in ("AUTOLOAD.md", "README.md", "CHANGELOG.md", "VERSION", "PACKAGE_MANIFEST.sha256") if (ROOT / rel).is_file()]
 )
 routed_support = sorted(data.get("artifact_routes", {}))
-if len(actual_support) != 142 or len(routed_support) != 142:
-    errors.append(
-        f"expected 142 shared supporting artifacts, got actual={len(actual_support)} routed={len(routed_support)}"
-    )
 for rel in actual_support:
     lowered = rel.lower()
     if any(term in lowered for term in ("writeup", "write-up", "report-writer", "submission-writer")):
-        errors.append(f"prohibited writing/report artifact present: {rel}")
+        route = data.get("artifact_routes", {}).get(rel, {})
+        if route.get("mode") != "conditional":
+            errors.append(f"writing/report artifact must be conditional: {rel}")
 for rel, route in data.get("artifact_routes", {}).items():
     if route.get("mode") not in valid_modes:
         errors.append(f"invalid artifact route mode for {rel}: {route.get('mode')!r}")

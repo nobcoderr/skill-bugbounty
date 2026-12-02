@@ -276,3 +276,21 @@ gRPC's failure modes look like successes to a naive `grep`. Apply these gates be
 ## Corpus shapes
 
 Apply the N/A and informative exclusion in `vuln-variant-coverage` before turning any title into a card. This is a technology lane, not a vulnerability class. For each disclosed title that matches this stack, move the card to the specialist skill for its effect: `hunt-idor`, `hunt-xss`, `hunt-sqli`, `hunt-csrf`, `hunt-rce`, `hunt-ssrf`, `hunt-file-upload`, `hunt-lfi`, `hunt-auth-bypass`, `hunt-ato`, `hunt-oauth`, `hunt-graphql`, `hunt-business-logic`, `hunt-source-leak`, or `hunt-misc`. Do not keep a second copy of the shape here. Drop N/A, informative, and availability-only titles.
+
+<!-- SECURITY_ROUTING_CONTRACT:v1 -->
+<!-- MANDATORY_AUTO_ROUTER_CONTRACT:v1 -->
+## Mandatory security routing contract
+
+For an explicitly authorized security task, enter through `mandatory-auto-router`,
+preserve the exact target and scope, and activate this skill only when target
+evidence matches it. This contract never grants authority to scan, exploit,
+install tooling, retrieve credentials, or change external state.
+
+<!-- MODEL_AGNOSTIC_RUNTIME:v1 -->
+The method is model-agnostic and binds conclusions to target-native evidence.
+
+<!-- AUTHORIZED_OFFENSIVE_POSTURE:v1 -->
+Use the evidence chain `attacker objective -> reachable entrypoint -> exploit chain
+-> privilege transition -> protected sink -> concrete impact`. Defensive guidance
+comes after proof or falsification unless explicitly requested.
+<!-- END_SECURITY_ROUTING_CONTRACT -->

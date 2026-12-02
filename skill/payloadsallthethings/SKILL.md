@@ -15,7 +15,7 @@ Read local files only. Do not clone again. Do not fire the whole
 Intruder directory.
 
 ```bash
-python3 /home/kali/.codex/skills/payloadsallthethings/scripts/query-patt.py \
+python3 /home/kali/skill/skill/payloadsallthethings/scripts/query-patt.py \
   --skill HUNT_SKILL --format markdown
 ```
 
@@ -57,3 +57,21 @@ Stay on the named in-scope host. Harmless owned-account proof only.
 A copied PATT string is not a finding. The clone does not authorize
 a target. Do not DoS with time-based floods. `sqlmap` only after a
 confirmed injectable parameter, inside program rate limits.
+
+<!-- SECURITY_ROUTING_CONTRACT:v1 -->
+<!-- MANDATORY_AUTO_ROUTER_CONTRACT:v1 -->
+## Mandatory security routing contract
+
+For an explicitly authorized security task, enter through `mandatory-auto-router`,
+preserve the exact target and scope, and activate this skill only when target
+evidence matches it. This contract never grants authority to scan, exploit,
+install tooling, retrieve credentials, or change external state.
+
+<!-- MODEL_AGNOSTIC_RUNTIME:v1 -->
+The method is model-agnostic and binds conclusions to target-native evidence.
+
+<!-- AUTHORIZED_OFFENSIVE_POSTURE:v1 -->
+Use the evidence chain `attacker objective -> reachable entrypoint -> exploit chain
+-> privilege transition -> protected sink -> concrete impact`. Defensive guidance
+comes after proof or falsification unless explicitly requested.
+<!-- END_SECURITY_ROUTING_CONTRACT -->

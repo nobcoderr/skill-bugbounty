@@ -1,6 +1,6 @@
 ---
 name: bounty-auto
-description: "Authorized offensive-first bug-bounty chain. Map the in-scope surface, fire the highest-impact class, land matching public writeups as PoCs, then chain toward Critical. Use automatically on an official program. Ordinary coding does not enter this skill."
+description: "Use when the user names an official bug bounty or VDP program. Follow the local helper chain for that program only. Do not use for ordinary product work."
 ---
 
 # Automatic bug bounty
@@ -46,21 +46,27 @@ Read these before testing:
 9. `hunt-orchestrator`
 10. `adaptive-plan-check-loop`
 11. `hunt-terminal-verdict`
-12. `payload-forge`
-13. `payloadsallthethings`
+12. `/home/kali/skill/skill/payload-forge/SKILL.md`
+13. `/home/kali/skill/skill/payloadsallthethings/SKILL.md`
 14. `oss-scanner` when the target is a GitHub or open-source repository
 15. `consensus-upgrade-invariant-hunter` when the source surface contains a
     consensus/validator migration, repair or synchronization protocol,
     authenticated tree proof, or feature-gated ownership transition
+16. `bb-methodology` and `bug-bounty` for the program-level workflow
+17. `hackerone-reports-corpus` and `security-arsenal` only after the system
+    model exposes a reachable class
+18. `triage-validation` and `evidence-hygiene` only after a candidate survives
+    technical validation
 
 Then follow them. Program policy still wins over this skill.
 
 ## Specialists
 
-When the system model shows a class can be reached, read that `hunt-*`
-skill, including its `Corpus shapes` section, and fire one attack
-hypothesis. Cover every reachable class, not only IDOR. Load a class
-only after its surface exists.
+When the system model shows a class can be reached, read
+`/home/kali/skill/skill/hunt-<class>/SKILL.md`, including its
+`Corpus shapes` section, and test one hypothesis. Cover every reachable
+class, not only IDOR. Load a class only after its surface exists. Class
+helpers are library files; they are not all registered as Cursor auto-skills.
 
 A technology skill such as `hunt-nodejs` or `hunt-laravel` only routes
 the title to the class skill. It does not replace that class skill.
@@ -74,9 +80,9 @@ informative, by-design, duplicate-only, spam, and impact-free cards, then give
 one surviving program-A shape at a time to the variant tester for program B.
 Do not wait for the user to name the corpus or the class. Follow
 `hunt-scope-exhaustion` so an empty first scope does not end the hunt.
-For injection and filter classes, query PayloadsAllTheThings with
-`payloadsallthethings/scripts/query-patt.py --skill HUNT_SKILL` and
-forge B-specific payloads with `payload-forge`.
+For injection and filter classes, query the local method library with
+`python3 /home/kali/skill/skill/payloadsallthethings/scripts/query-patt.py --skill HUNT_SKILL`
+and `/home/kali/skill/skill/payload-forge/SKILL.md`.
 
 ## Agents and tools
 
@@ -155,3 +161,21 @@ impact is proven, all realistic expanding edges are falsified, or scope,
 program, safety, or environment supplies a documented stop, set
 `SEVERITY_LOCKED=YES` and retain the maximum actually proven tier. Only then may
 the ordinary independent `security-review` decide `REPORT_READY`.
+
+<!-- SECURITY_ROUTING_CONTRACT:v1 -->
+<!-- MANDATORY_AUTO_ROUTER_CONTRACT:v1 -->
+## Mandatory security routing contract
+
+For an explicitly authorized security task, enter through `mandatory-auto-router`,
+preserve the exact target and scope, and activate this skill only when target
+evidence matches it. This contract never grants authority to scan, exploit,
+install tooling, retrieve credentials, or change external state.
+
+<!-- MODEL_AGNOSTIC_RUNTIME:v1 -->
+The method is model-agnostic and binds conclusions to target-native evidence.
+
+<!-- AUTHORIZED_OFFENSIVE_POSTURE:v1 -->
+Use the evidence chain `attacker objective -> reachable entrypoint -> exploit chain
+-> privilege transition -> protected sink -> concrete impact`. Defensive guidance
+comes after proof or falsification unless explicitly requested.
+<!-- END_SECURITY_ROUTING_CONTRACT -->

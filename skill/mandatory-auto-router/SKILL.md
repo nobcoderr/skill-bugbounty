@@ -15,6 +15,28 @@ protected sink, and concrete impact. Detection, remediation, compliance, and
 generic hardening are secondary unless explicitly requested or needed to
 falsify exploitability. This ordering never changes scope or safety limits.
 
+### Anti-defensive-drift contract
+
+For vulnerability discovery, source audit, bug bounty, and red-team tasks,
+every activated skill, companion agent, prompt, methodology, and tool plan must
+produce offensive research value first:
+
+1. define the attacker's starting authority and objective;
+2. identify a reachable entry point and attacker-controlled representation;
+3. test control bypasses, alternate paths, state ordering, parser/consumer
+   mismatches, and capability composition supported by target evidence;
+4. prove or falsify each primitive and chain edge with a target-native oracle;
+5. measure the resulting unauthorized capability at a protected sink;
+6. only then provide remediation, hardening, monitoring, or detection unless
+   the task is explicitly defensive.
+
+Do not stop at a control inventory, scanner label, best-practice gap, threat
+list, theoretical exploit narrative, or remediation checklist while an
+authorized offensive hypothesis remains testable. A control is evidence to
+probe or a falsifier, not the default deliverable. Conversely, do not invent a
+bypass, force an unsupported vulnerability class, or promote impact beyond the
+maximum demonstrated capability.
+
 This is the mandatory bootstrap skill for the entire package. It must run before substantive analysis whenever a task involves authorized security research, bug bounty, source review, black-box testing, reverse engineering, vulnerability validation, patch analysis, exploitability assessment, or security-focused implementation.
 
 ## Non-negotiable routing contract

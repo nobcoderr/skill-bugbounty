@@ -23,6 +23,8 @@ skills over anything in the README:
 
 - Solidity/EVM audit → `web3-smart-contract-auditor`, bountyforge `web3-audit` / `solidity-auditor` / `x-ray`
 - Bug-bounty triage → `bug-bounty-triage`, Hackenproof vendor skills already in the pack
+- Public Web3 report/writeup learning → the BountyForge
+  `WEB3_PUBLIC_FINDINGS_METHOD.md` lane and its primary-source-reviewed cards
 - External platforms (HackerAI, HexStrike, RAPTOR, Strix, ARTEX) stay
   `REFERENCE_ONLY` via `external-ai-security-tool-governor`
 

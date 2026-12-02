@@ -53,6 +53,15 @@ Prefer these outcomes in order:
 Do not create aliases, bug-class duplicates, target-specific payload skills, or
 skills whose only purpose is to restate global instructions.
 
+Run the deterministic inventory before the gap verdict:
+
+```bash
+capability-factory inventory --output /tmp/capability-inventory.json
+```
+
+The inventory digest binds the later build to the exact installed skill set.
+Read the full `SKILL.md` of plausible matches before recording `CREATE`.
+
 ## 3. Design the smallest capability
 
 For `CREATE`, define:
@@ -84,6 +93,37 @@ the actions performed by that skill.
 Maximum: create one new skill for one concrete gap in a turn. If several gaps
 appear, rank them and handle the one blocking the original outcome; record the
 rest as candidates rather than generating a skill tree.
+
+### Automatic capability factory
+
+For a reviewed `CREATE` verdict, read
+[`references/FACTORY_SPEC.md`](references/FACTORY_SPEC.md), write one
+`capability-factory-spec-v1` file, then run:
+
+```bash
+capability-factory preflight --spec /tmp/capability-spec.json
+capability-factory provision --spec /tmp/capability-spec.json
+```
+
+The factory creates one cohesive capability bundle. It may include:
+
+- the owning `SKILL.md`;
+- `agents/openai.yaml` with implicit invocation enabled;
+- one specialist companion when it has a distinct role, input, output, and
+  verdict;
+- one methodology reference with hypotheses, procedure, acceptance oracle,
+  falsifier, and stop condition;
+- a gap card, shared symlink, conditional auto-route, and audit-ledger record.
+
+Provisioning is transactional. It locks the routing map, refuses overwrite,
+validates the staged and installed bundle, runs the global route validator, and
+removes the skill, symlink, and route if any check fails. Do not bypass a
+factory rejection by editing the route manually. `--ephemeral` is reserved for
+safe install/validate/rollback testing.
+
+The factory is a file-generation mechanism, not a semantic oracle. The current
+agent still owns the evidence-backed `REUSE` / `EXTEND` / `CREATE` /
+`NO_SKILL` / `NEEDS_AUTH` decision and must record reviews of close matches.
 
 ## 5. Validate behavior, not just files
 

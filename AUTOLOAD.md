@@ -76,15 +76,6 @@ and spendability. Bind behavior to the exact release artifact and active
 feature/amendment/validator cohort. Never execute value-creating or
 consensus-risk tests on a public network.
 
-`consensus-upgrade-invariant-hunter` is conditional. Load it after the target
-system model establishes an authorized validator/client upgrade, feature-gated
-migration, repair or synchronization path, or authenticated-tree proof. Build
-a before/transition/after ownership map, test legacy producer/consumer
-lifecycle and exact proof depth/domain binding, then carry every lead through
-separate locate, test, impact, and system-response stages. Prefer deterministic
-unit tests, simulations, and local clusters; public Alpenglow cases are burned
-prior art and never authorize mainnet or public-validator testing.
-
 `external-ai-security-tool-governor` is conditional. Load it when a user asks
 to add or evaluate HackerAI, HexStrike AI, another AI pentesting platform, a
 security MCP server, an agent skill pack, or autonomous scanner orchestration.

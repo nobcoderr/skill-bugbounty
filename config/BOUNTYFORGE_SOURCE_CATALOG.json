@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "source": {
     "repository": "https://github.com/Gabson0x/bountyforge",
     "requested_path": "skills",
@@ -15,6 +15,26 @@
     "load_strategy": "one evidence-supported thin lane",
     "quarantined_entries_are_loadable": false
   },
+  "local_adapters": [
+    {
+      "id": "hackenproof-public",
+      "method": "skill/bountyforge-research-suite/references/HACKENPROOF_PUBLIC_DISCLOSURE_METHOD.md",
+      "collector": "skill/bountyforge-research-suite/scripts/hackenproof_public_corpus.py",
+      "agent": "skill/bountyforge-research-suite/agents/hackenproof-public-corpus-curator.md",
+      "status": "ANONYMOUS_PUBLIC_METADATA_ONLY",
+      "uses_authenticated_browser_state": false
+    },
+    {
+      "id": "web3-public-findings",
+      "method": "skill/bountyforge-research-suite/references/WEB3_PUBLIC_FINDINGS_METHOD.md",
+      "cards": "skill/bountyforge-research-suite/references/WEB3_PUBLIC_FINDINGS_CARDS.json",
+      "query": "skill/bountyforge-research-suite/scripts/query_web3_public_findings.py",
+      "agent": "skill/bountyforge-research-suite/agents/web3-public-findings-curator.md",
+      "status": "PRIMARY_SOURCE_REVIEWED_BOUNDED_SEMANTIC_CARDS",
+      "source_families": ["Code4rena", "Immunefi", "Cantina-Spearbit", "Sherlock"],
+      "uses_authenticated_browser_state": false
+    }
+  ],
   "entries": [
     {"source_path": "skills/bb-methodology", "local_path": "vendor/bb-methodology", "status": "REFERENCE"},
     {"source_path": "skills/bug-bounty", "local_path": "vendor/bug-bounty", "status": "BROAD_REFERENCE"},

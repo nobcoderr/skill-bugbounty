@@ -9,18 +9,14 @@ Postur ini berlaku model-agnostic untuk Cursor (Grok, GPT, Claude, dan model lai
 
 Semua tugas keamanan wajib dimulai dari `skill/mandatory-auto-router/SKILL.md`. Router membaca `config/AUTO_ROUTING_MAP.json`, mengevaluasi **seluruh 84 skill** termasuk wrapper tingkat atas `authorized-security-autopilot`, dan semua prompt/reference/config/automation pendukung. Router, autopilot, `program-impact-boundary-gate`, `novel-vulnerability-hypothesis-engine`, dan `autonomous-research-cascade-engine` aktif sebagai core tanpa aktivasi manual, lalu router mengaktifkan spesialis yang relevan dan melakukan routing ulang ketika muncul bukti baru.
 
+Jika pekerjaan terhambat karena guidance reusable yang benar-benar belum ada, `capability-gap-skill-builder` menginventarisasi pack dan memilih `REUSE`, `EXTEND`, `CREATE`, `NO_SKILL`, atau `NEEDS_AUTH`. Hanya verdict `CREATE` yang telah direview yang boleh menjalankan `capability-factory`; factory membuat maksimal satu bundle skill dengan optional agent dan methodology, memasang conditional route, memvalidasi seluruh pack, dan rollback otomatis ketika validasi gagal. Factory tidak mengganti kebutuhan binary, plugin, MCP, account, permission, scope, atau external authority.
+
 - Default non-bounty menggunakan satu agent dengan tahap discovery, semi-triage, security-model/reachability/prior-art verification, final judgment, dan reproduksi manual yang terpisah secara logis. Saat kerja **bug bounty / VRP / hunt resmi**, `codex-cli-multi-agent-audit-orchestrator` nyala sendiri dan men-spawn specialist lewat Cursor Task, Codex `spawn_agent`, atau Claude Code `Agent`.
 - Tidak ada skill yang boleh diam-diam dilewati: setiap skill ditandai **ACTIVE**, **DEFERRED**, atau **NOT_APPLICABLE** dengan alasan konkret.
 - Sebelum membaca body skill conditional, **agent yang sedang berjalan** (model apa pun) membuat target/scope evidence card dari program resmi, exact asset, exclusions, testing mode, repository/artifact, runtime, platform, trust boundary, primitive, dan sink. Hanya core pack dan specialist yang didukung bukti tersebut yang dimuat.
 - Kata umum seperti `agent`, `token`, `service`, `browser`, `package`, `oracle`, `node`, atau `workflow` tidak cukup untuk mengaktifkan specialist. Out-of-scope evidence selalu menang; sinyal yang belum cukup tetap **DEFERRED**.
 - Skill bahasa dipilih dari file, manifest, dependency, build system, runtime import, dan native boundary yang benar-benar ditemukan.
 - Prompt, reference, worksheet, dan safety protocol pendamping otomatis dimuat saat skill terkait aktif.
-- Untuk upgrade consensus/validator, migrasi feature-gated, repair atau
-  synchronization, dan authenticated-tree proof, router mengaktifkan
-  `consensus-upgrade-invariant-hunter`: petakan before/transition/after,
-  uji lifecycle producer-consumer lama/baru serta exact proof depth/domain,
-  lalu buktikan impact, retry, restart/recovery, dan respons sistem dengan
-  reproducer lokal yang aman.
 - Script di `automation/` dapat dipilih otomatis sebagai resource, tetapi **tidak pernah dijalankan otomatis**. Eksekusi aktif tetap memerlukan izin eksplisit, scope, allowlist, rate limit, abort condition, dan cleanup.
 - Seluruh file `SKILL.md` memiliki kontrak bootstrap balik ke router, sehingga memulai dari skill spesialis tetap mengaktifkan routing global.
 - Gunakan `python automation/validate-auto-routing.py` untuk membuktikan tidak ada skill atau artifact pendukung yang orphan.
