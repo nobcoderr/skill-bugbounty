@@ -500,6 +500,7 @@ for companion in (
     "prompts/HERMES_AGENTIC_HARNESS_EVIDENCE_ANALYST.md",
     "references/AGENTIC_SECURITY_RESEARCH_HARNESS_METHOD.md",
     "config/AGENTIC_SECURITY_HARNESS_SOURCE_CATALOG.json",
+    "config/EVIDENCE_GATED_MEMORY_SCHEMA.json",
     "automation/validate-agentic-security-research-harness.py",
     "skill/agentic-security-research-harness/agents/harness-evidence-analyst.md",
     "skill/agentic-security-research-harness/agents/openai.yaml",
@@ -529,8 +530,8 @@ try:
         "sequester-bug-bounty-triage": "9684e1bfc876e841f9c789f0b258902b43d461e4",
         "morluto-rea": "428eee00fdd0406cdf2b734c9ea14a2bb02da279",
     }
-    if len(harness_catalog.get("sources", [])) != 11:
-        errors.append("agentic harness catalog must contain 11 sources")
+    if len(harness_catalog.get("sources", [])) != 12:
+        errors.append("agentic harness catalog must contain 12 sources")
     for source_id, commit in expected_harness_commits.items():
         item = harness_sources.get(source_id, {})
         if item.get("commit") != commit:

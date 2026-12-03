@@ -11,8 +11,10 @@ Score each independently; never let one substitute for another.
 
 1. **Technical validity** — the current release reproducibly reaches the exact
    terminal state with a one-variable control.
-2. **Program relevance** — the asset and method are in scope, and the affected
-   configuration is `PROVEN_DEFAULT`, `PROVEN_DEPLOYED`, or
+2. **Program relevance** — separately evaluate program, asset, component,
+   command/endpoint, feature/build state, testing method, and impact. Every
+   layer must be in scope; an eligible repository does not override an excluded
+   command or method. The affected configuration must be `PROVEN_DEFAULT`, `PROVEN_DEPLOYED`, or
    `EXPLICITLY_ELIGIBLE`. `SUPPORTED_ONLY` is insufficient without an explicit
    policy or maintainer statement covering that topology.
 3. **Security boundary** — cite the program's code, documentation, policy, or
@@ -28,6 +30,11 @@ Score each independently; never let one substitute for another.
 
 ## Kill or block conditions
 
+- Any explicit exclusion at the command, endpoint, feature, build-state,
+  testing-method, or impact layer. Return `KILL_SCOPE_<REASON>`; do not retain
+  `REPORT_READY` merely because the parent repository is listed in scope.
+- The live official policy contradicts a local scope snapshot. The live policy
+  wins; update the snapshot and invalidate affected candidate memory.
 - `SUPPORTED_ONLY` deployment with no explicit eligibility evidence.
 - The claimed attack requires an operator to bypass a documented trusted proxy
   or disable the control being evaluated.

@@ -19,6 +19,16 @@ ledger. Also require the program-defined security boundary and evidence that
 the exact affected configuration is deployed, default, or explicitly eligible.
 Missing evidence stays missing; never fill it with model agreement.
 
+Apply scope as layered predicates, not a repository label:
+
+`program -> asset -> component -> command/endpoint -> feature/build state -> testing method -> impact`
+
+Every layer must pass. An in-scope repository never overrides an exclusion on
+offline commands, test files, private operator endpoints, experimental flags,
+third-party consumers, or the chosen testing method. Re-read the live official
+policy after technical validation and immediately before `REPORT_READY`; a
+stale local scope note cannot override it.
+
 Before returning a verdict, read
 [`references/informative-risk-gate.md`](references/informative-risk-gate.md).
 When delegation is authorized, invoke
@@ -29,7 +39,8 @@ a separate falsifier. Otherwise perform the same role in the current agent.
 
 Return `PASS`, `FAIL`, or `BLOCKED` for each:
 
-1. Is the exact asset and testing method currently in scope?
+1. Do the exact asset, component, command/endpoint, feature/build state,
+   testing method, and claimed impact each pass the current policy independently?
 2. Is the observed component/version/configuration reachable on the current
    production, mainnet, or stable-release path?
 3. Does each chain output capability exactly satisfy the next edge's
@@ -64,6 +75,7 @@ Only return `REPORT_READY=YES` when all of these are present:
 - `SEVERITY_LOCKED=YES`
 - `TRIAGER_PROOF=PASS`
 - `PROGRAM_RELEVANCE=PASS`
+- `SURFACE_ELIGIBILITY=PASS`
 - `INFORMATIVE_RISK=LOW|MEDIUM`
 - `PRIOR_ART_COMPLETE=YES`
 - `DUPLICATE_RISK=LOW|MEDIUM`
@@ -74,6 +86,8 @@ falsifiable question, and any `KILL` reason. A scanner hit, source-only
 argument, CVE/banner match, theoretical bridge, missing release identity,
 missing control, missing protected read-back, supported-only deployment without
 eligibility evidence, or zero incremental attacker capability cannot pass.
+If any layered scope predicate is an explicit exclusion, return a terminal
+`KILL_SCOPE_<REASON>` even when the technical primitive is valid.
 
 Keep status axes separate. `Duplicate` means the program matched prior art; it
 does not prove the duplicate source was valid, invalid, or Informative. An

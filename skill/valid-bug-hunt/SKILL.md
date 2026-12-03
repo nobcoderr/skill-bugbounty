@@ -18,6 +18,16 @@ Read the current official program page before testing and again before
 `REPORT_READY`. Scope, exclusions, safe harbor, severity table, and
 prohibited methods override this skill.
 
+Freeze scope as layered predicates rather than one repository-level boolean:
+
+`program -> asset -> component -> command/endpoint -> feature/build state -> testing method -> impact`
+
+Every predicate must pass independently. A listed repository does not make an
+excluded offline command, test file, experimental feature, private operator
+endpoint, third-party consumer, or prohibited test method eligible. The live
+official policy overrides stale local notes; when it contradicts them, update
+the notes and invalidate every affected candidate before continuing.
+
 Start with `target-system-model`. After that surface exists, use
 `vuln-variant-coverage` to test one vulnerability hypothesis at a time.
 
@@ -163,6 +173,7 @@ No stage may self-certify the next. `REPORT_READY=YES` requires all of:
 - `SEVERITY_LOCKED=YES` with the maximum demonstrated impact;
 - `PRIOR_ART_COMPLETE=YES` and `DUPLICATE_RISK!=HIGH`;
 - `PROGRAM_RELEVANCE=PASS` and `INFORMATIVE_RISK=LOW|MEDIUM`;
+- `SURFACE_ELIGIBILITY=PASS` across every layered scope predicate;
 - every essential chain edge proven on the same current release;
 - baseline, one-variable negative control, before/after authoritative state,
   cleanup, raw evidence index, root cause, and fix locus;

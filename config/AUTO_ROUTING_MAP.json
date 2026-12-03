@@ -316,6 +316,16 @@
         "reference-only"
       ]
     },
+    "config/EVIDENCE_GATED_MEMORY_SCHEMA.json": {
+      "mode": "conditional",
+      "tags": [
+        "config",
+        "agentic-security",
+        "evidence-gated-memory",
+        "expiry",
+        "death-condition"
+      ]
+    },
     "config/ARCHIVE_RENDERER_FRAMEWORK_REGRESSION_CASES.json": {
       "mode": "conditional",
       "tags": [
@@ -2025,6 +2035,7 @@
         "prompts/HERMES_AGENTIC_HARNESS_EVIDENCE_ANALYST.md",
         "references/AGENTIC_SECURITY_RESEARCH_HARNESS_METHOD.md",
         "config/AGENTIC_SECURITY_HARNESS_SOURCE_CATALOG.json",
+        "config/EVIDENCE_GATED_MEMORY_SCHEMA.json",
         "automation/validate-agentic-security-research-harness.py",
         "skill/agentic-security-research-harness/agents/harness-evidence-analyst.md",
         "skill/agentic-security-research-harness/agents/openai.yaml"
