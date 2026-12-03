@@ -95,6 +95,17 @@ Record `DUPLICATE_RISK=LOW|MEDIUM|HIGH`. `HIGH` blocks report readiness until
 a distinct current root cause, version, consumer, or incomplete-fix path is
 proven.
 
+Before report readiness, run the `security-review` informative-risk gate.
+Prove the exact configuration is deployed, default, or explicitly eligible;
+identify the program-recognized security boundary; and show an incremental
+attacker capability beyond the prerequisites already held. A merely supported
+self-hosted topology, optional unsafe proxy behavior, best-practice gap, or
+zero-delta persistence narrative remains `REPORT_READY=NO` unless the program
+policy or authoritative maintainer evidence makes that configuration and
+boundary eligible. Keep `Duplicate` and `Informative` as separate axes: a
+duplicate link does not by itself reveal the validity or substate of a private
+source.
+
 For source-code targets, the GitHub checks above are mandatory before any
 validation deep-dive. For shipped JavaScript, read the current bundles,
 source maps, endpoints, secrets, and DOM sinks, and follow `gtm-recon` when
@@ -151,6 +162,7 @@ No stage may self-certify the next. `REPORT_READY=YES` requires all of:
 
 - `SEVERITY_LOCKED=YES` with the maximum demonstrated impact;
 - `PRIOR_ART_COMPLETE=YES` and `DUPLICATE_RISK!=HIGH`;
+- `PROGRAM_RELEVANCE=PASS` and `INFORMATIVE_RISK=LOW|MEDIUM`;
 - every essential chain edge proven on the same current release;
 - baseline, one-variable negative control, before/after authoritative state,
   cleanup, raw evidence index, root cause, and fix locus;

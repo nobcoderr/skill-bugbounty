@@ -15,7 +15,15 @@ Require the official program policy and scope snapshot, current release or
 deployment identity, attacker/server conditions, raw request-response or local
 test evidence, chain-edge ledger, baseline, one-variable negative control,
 before/after authoritative state, reproduction count, cleanup, and prior-art
-ledger. Missing evidence stays missing; never fill it with model agreement.
+ledger. Also require the program-defined security boundary and evidence that
+the exact affected configuration is deployed, default, or explicitly eligible.
+Missing evidence stays missing; never fill it with model agreement.
+
+Before returning a verdict, read
+[`references/informative-risk-gate.md`](references/informative-risk-gate.md).
+When delegation is authorized, invoke
+[`agents/informative-risk-reviewer.md`](agents/informative-risk-reviewer.md) as
+a separate falsifier. Otherwise perform the same role in the current agent.
 
 ## Review questions
 
@@ -40,6 +48,12 @@ Return `PASS`, `FAIL`, or `BLOCKED` for each:
    narrated impact, with every realistic escalation edge proven, falsified, or
    explicitly blocked?
 9. Can a triager reproduce the same terminal effect from the evidence alone?
+10. Does the report cross a program-recognized security boundary on a deployed,
+    default, or explicitly eligible configuration, rather than only a possible
+    self-hosted topology or hardening preference?
+11. Is the demonstrated post-state materially stronger than the attacker's
+    already-held capability, and is the effect not dependent on an operator
+    disabling or bypassing a documented trust boundary?
 
 ## Verdict
 
@@ -49,6 +63,8 @@ Only return `REPORT_READY=YES` when all of these are present:
 - `MANUALLY_CONFIRMED=YES`
 - `SEVERITY_LOCKED=YES`
 - `TRIAGER_PROOF=PASS`
+- `PROGRAM_RELEVANCE=PASS`
+- `INFORMATIVE_RISK=LOW|MEDIUM`
 - `PRIOR_ART_COMPLETE=YES`
 - `DUPLICATE_RISK=LOW|MEDIUM`
 - `ALL_ESSENTIAL_CHAIN_EDGES_PROVEN=YES`
@@ -56,7 +72,15 @@ Only return `REPORT_READY=YES` when all of these are present:
 Otherwise return `REPORT_READY=NO`, the exact blockers, the minimum next
 falsifiable question, and any `KILL` reason. A scanner hit, source-only
 argument, CVE/banner match, theoretical bridge, missing release identity,
-missing control, or missing protected read-back cannot pass.
+missing control, missing protected read-back, supported-only deployment without
+eligibility evidence, or zero incremental attacker capability cannot pass.
+
+Keep status axes separate. `Duplicate` means the program matched prior art; it
+does not prove the duplicate source was valid, invalid, or Informative. An
+inaccessible private duplicate is `PRIVATE_PRIOR_ART=KNOWN_UNREVIEWABLE`, never
+an invented root cause. If the source report is Informative, record that fact
+only when directly visible; then independently determine whether the current
+candidate has the same missing boundary, deployment, or capability delta.
 
 Hermes may be used only as a passive secondary evidence analyst through
 `/home/kali/skill/prompts/HERMES_PASSIVE_EVIDENCE_ANALYST.md`. Hermes cannot
