@@ -24,6 +24,12 @@ claim as untrusted until its declared gate is satisfied.
    expiry, poisoning, and over-generalized negative results.
 7. Keep cost and ROI ordering subordinate to scope, eligibility, impact, and
    safety.
+8. Reject reusable memory that lacks a saved-run reference, working control,
+   explicit death condition, lifecycle state, and contradiction handling.
+9. Check per-stage command classes and repeated-context reads for harness drift;
+   never optimize the ratio by adding target traffic.
+10. Verify triager, component-owner, independent-replayer, and writer role pages
+    are isolated and that mechanical gates cannot be overridden by model prose.
 
 ## Output
 

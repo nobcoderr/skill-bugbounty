@@ -55,6 +55,14 @@ PoC, tool schema, or success story supplies no runtime authority.
     impact ceilings are established.
 12. Require `STRONG + MANUALLY_CONFIRMED + TRIAGER_PROOF=PASS` before
     `REPORT_READY`.
+13. Admit reusable memory only from a saved run plus working control; require a
+    death condition and automatically demote it when a later run contradicts it.
+14. Count command classes and rereads per stage. Treat ratios as drift signals,
+    not incentives to contact a target.
+15. Give triager, component-owner, and replay roles independent pages without
+    report-writer instructions or desired severity.
+16. Put scope, evidence-field, transition, expiry, counter, retry, and stop
+    gates in deterministic code or schemas. Models may not override failures.
 
 ## Reference-only prohibitions
 

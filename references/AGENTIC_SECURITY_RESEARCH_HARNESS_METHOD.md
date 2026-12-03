@@ -155,6 +155,8 @@ Store each memory atom with:
 - target/product, component, release, configuration, topology, and platform;
 - method, evidence state, result, falsifier, reviewer, and timestamp;
 - validity horizon or expiry trigger;
+- saved-run evidence reference, working-control reference, and death condition;
+- lifecycle state `ACTIVE`, `DEAD`, or `EXPIRED`, plus invalidating run when dead;
 - sensitivity and permitted retrieval audience.
 
 Before a campaign, retrieve bounded relevant atoms. After a campaign, record
@@ -165,6 +167,11 @@ imports truth, authorization, target identity, severity, or a KILL decision.
 Guard against memory poisoning: separate source text from local conclusions,
 retain contradiction links, require hashes, score freshness, and prevent a
 single model from writing and later self-validating the same conclusion.
+
+An atom without both a saved run and a working control stays a hypothesis and
+is not reusable memory. Evaluate its death condition whenever a new run reaches
+the same target/release/configuration boundary. A contradiction demotes the
+atom even if it came from a paid finding or a previously trusted reviewer.
 
 ## 9. Sessions and tool capabilities
 
@@ -197,12 +204,40 @@ Treat context as a stage budget:
 - stop on duplicate evidence, exhausted hypotheses, budget ceiling, or a
   terminal KILL.
 
+Classify every executed command or tool step as `TARGET_TOUCH`, `ANALYSIS`,
+`PAPERWORK`, `WAIT`, or `REREAD`. Report the distribution per stage. A low
+target-touch ratio or high reread count is a diagnostic that prompts workflow
+inspection; it is not a target-contact quota and never justifies broadening
+scope, unsafe traffic, or skipping evidence work. Return only new output from a
+running command and retrieve the smallest whole evidence page needed for the
+current question.
+
 Expected reward or ROI may rank authorized candidates after scope and
 eligibility checks. It cannot justify testing a forbidden target, ignoring a
 severity floor, skipping low-privilege or impact proof, or inflating a finding.
 Record zero-result campaigns honestly.
 
-## 11. Reference-specific boundaries
+## 11. Cold readers and deterministic boundaries
+
+Keep role instructions separate:
+
+- the **triager** tests scope, reproducibility, impact, eligibility, and report
+  clarity without seeing the writer's persuasive narrative;
+- the **component owner** tests architecture, intended trust, reachable release
+  path, and alternative explanations;
+- the **independent replayer** receives only the frozen claim, exact inputs,
+  controls, oracle, and cleanup and reproduces from fresh state.
+
+Agreement is not evidence. Their independent outputs become contradictions or
+supporting observations only after they point to saved artifacts.
+
+Implement mechanical decisions in code or schemas: scope membership, required
+evidence fields, state-transition legality, hashes, command counts, expiry,
+retry budgets, and stop conditions. Reserve model judgment for target mapping,
+hypothesis choice, anomaly interpretation, and chain synthesis. A model cannot
+talk past a failed deterministic gate.
+
+## 12. Reference-specific boundaries
 
 - **Andy Gill articles / Harness Kit:** adopt quarantine, staged prompts,
   structured artifacts, context budgets, negative-result memory, and human
@@ -224,8 +259,13 @@ Record zero-result campaigns honestly.
   limitations, and static-vs-runtime separation. Do not install npm packages,
   register MCP, run a target, or invoke Hopper/Ghidra/IDA/JEB/Frida/browser/
   device tooling from reference inclusion.
+- **LoupeFactory thread (user-supplied excerpt):** adopt evidence-plus-control
+  memory atoms, death conditions, command-class telemetry, cold role pages, and
+  deterministic mechanical gates. Revenue, model-performance, step counts,
+  fault-injection counts, and token-cost figures remain unverified upstream
+  claims.
 
-## 12. Minimum schema
+## 13. Minimum schema
 
 ```yaml
 candidate_id: immutable

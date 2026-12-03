@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "config" / "AGENTIC_SECURITY_HARNESS_SOURCE_CATALOG.json"
 METHOD = ROOT / "references" / "AGENTIC_SECURITY_RESEARCH_HARNESS_METHOD.md"
+MEMORY_SCHEMA = ROOT / "config" / "EVIDENCE_GATED_MEMORY_SCHEMA.json"
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
 EXPECTED_COMMITS = {
@@ -40,8 +41,8 @@ def main() -> int:
         errors.append("catalog must not authorize execution")
 
     sources = catalog.get("sources", [])
-    if len(sources) != 11:
-        errors.append(f"expected 11 sources, got {len(sources)}")
+    if len(sources) != 12:
+        errors.append(f"expected 12 sources, got {len(sources)}")
     ids = [item.get("id") for item in sources]
     if len(ids) != len(set(ids)):
         errors.append("source IDs are not unique")
@@ -60,6 +61,7 @@ def main() -> int:
     for article_id in (
         "andy-gill-mcps-and-friends",
         "andy-gill-harnessing-harnesses",
+        "loupefactory-user-supplied-thread",
     ):
         item = by_id.get(article_id, {})
         if item.get("claim_status") != "AUTHOR_CLAIMS_NOT_INDEPENDENTLY_VALIDATED":
@@ -88,11 +90,28 @@ def main() -> int:
             "provenance-bound",
             "persistent sessions are capabilities",
             "roi may rank authorized candidates",
+            "death condition",
+            "target_touch",
+            "cold readers",
+            "mechanical decisions in code or schemas",
         ):
             if phrase not in method:
                 errors.append(f"method contract missing: {phrase}")
     except Exception as exc:
         errors.append(f"cannot read method: {exc}")
+
+    try:
+        schema = json.loads(MEMORY_SCHEMA.read_text(encoding="utf-8"))
+        required = set(schema.get("required", []))
+        expected = {
+            "atom_id", "source_digest", "target_release", "configuration",
+            "evidence_state", "result", "evidence_refs", "control_ref",
+            "death_condition", "lifecycle", "recorded_at", "expiry_trigger",
+        }
+        if not expected.issubset(required):
+            errors.append("memory schema does not fail closed on required evidence fields")
+    except Exception as exc:
+        errors.append(f"cannot read memory schema: {exc}")
 
     if errors:
         print("AGENTIC SECURITY HARNESS VALIDATION FAILED")
@@ -100,7 +119,7 @@ def main() -> int:
             print(f"- {error}")
         return 1
     print("AGENTIC SECURITY HARNESS VALIDATION PASS (CATALOG_ONLY)")
-    print("sources=11 repositories=9 articles=2 executable_actions=0")
+    print("sources=12 repositories=9 articles_or_threads=3 executable_actions=0")
     return 0
 
 

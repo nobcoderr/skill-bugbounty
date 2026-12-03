@@ -19,12 +19,12 @@ cloud worker, model provider, browser, debugger, or external agent.
 
 Start with `mandatory-auto-router` and `authorized-security-autopilot`. Load:
 
-- `prompts/MASTER_PROMPT_AGENTIC_SECURITY_RESEARCH_HARNESS.md`;
-- `prompts/HERMES_AGENTIC_HARNESS_EVIDENCE_ANALYST.md` when a passive Hermes
+- `/home/kali/skill/prompts/MASTER_PROMPT_AGENTIC_SECURITY_RESEARCH_HARNESS.md`;
+- `/home/kali/skill/prompts/HERMES_AGENTIC_HARNESS_EVIDENCE_ANALYST.md` when a passive Hermes
   evidence-review role is requested;
-- `references/AGENTIC_SECURITY_RESEARCH_HARNESS_METHOD.md`;
-- `config/AGENTIC_SECURITY_HARNESS_SOURCE_CATALOG.json`;
-- `skill/agentic-security-research-harness/agents/harness-evidence-analyst.md`.
+- `/home/kali/skill/references/AGENTIC_SECURITY_RESEARCH_HARNESS_METHOD.md`;
+- `/home/kali/skill/config/AGENTIC_SECURITY_HARNESS_SOURCE_CATALOG.json`;
+- [`agents/harness-evidence-analyst.md`](agents/harness-evidence-analyst.md).
 
 Also activate `external-ai-security-tool-governor` whenever a proposed harness
 includes an external repository, MCP service, scanner, RE engine, model
@@ -73,6 +73,22 @@ abstract workflow properties with source attribution and local evidence gates.
 10. **Persistent sessions are capabilities.** Bind SSH, WinRM, debugger, browser,
     MCP, and worker sessions to exact authorization, target, identity, expiry,
     revocation, and evidence logs.
+11. **Memory atoms need a live control and a death condition.** Admit a learned
+    line only when it references a saved run and its working control. Every atom
+    declares the exact future observation that demotes it to `DEAD` or
+    `EXPIRED`; contradictory runs invalidate it automatically.
+12. **Measure work without gaming it.** Count commands as `TARGET_TOUCH`,
+    `ANALYSIS`, `PAPERWORK`, `WAIT`, or `REREAD`. Use the target-touch ratio to
+    diagnose harness drift and repeated context loading, never as a quota that
+    encourages unsafe or low-value traffic.
+13. **Cold roles stay uncontaminated.** A triager reviewer, component-owner
+    reviewer, and independent replayer receive separate role pages and the
+    smallest frozen evidence bundle. They never receive the report writer's
+    prose, confidence, or requested severity.
+14. **Code owns mechanical gates.** Scope allowlists, evidence references,
+    state transitions, counters, expiry, and stop conditions are deterministic.
+    Models choose hypotheses and interpret ambiguous target behavior; model
+    prose cannot override a failed mechanical gate.
 
 ## Evidence states
 
@@ -105,6 +121,10 @@ store rather than being copied into every model context. The orchestration
 layer owns stage order, state, budgets, and stop conditions; the model performs
 one bounded reasoning task.
 
+Use `/home/kali/skill/config/EVIDENCE_GATED_MEMORY_SCHEMA.json` for reusable memory atoms. Store
+new output deltas instead of repeatedly re-reading the complete campaign
+history. A wait consumes a measured step but not a new evidence atom.
+
 Default to the current agent. An article or repository describing parallel
 agents does not authorize subagents. Multi-agent execution requires an explicit
 user request and then the existing graph-engineering controls.
@@ -121,8 +141,10 @@ Return:
 6. session, MCP, model-provider, credential, egress, resource, and retry limits;
 7. RAG provenance, expiry, poisoning controls, and negative-result scope;
 8. context and cost budgets;
-9. operations performed, which must be zero in a reference-only integration;
-10. exact evidence required before any future installation or execution.
+9. command-class telemetry, target-touch ratio, and repeated-context hotspots;
+10. active/dead/expired memory atoms with evidence, controls, and death conditions;
+11. operations performed, which must be zero in a reference-only integration;
+12. exact evidence required before any future installation or execution.
 
 <!-- MODEL_AGNOSTIC_RUNTIME:v1 -->
 ## Model-agnostic runtime

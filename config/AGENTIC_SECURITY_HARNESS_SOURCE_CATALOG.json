@@ -290,6 +290,33 @@
         "target_execution",
         "Hopper_Ghidra_IDA_JEB_Frida_browser_or_device_invocation"
       ]
+    },
+    {
+      "id": "loupefactory-user-supplied-thread",
+      "kind": "SOCIAL_THREAD_EXCERPT",
+      "title": "LoupeFactory evidence-gated offensive harness lessons",
+      "author_handle": "@_jensec",
+      "published_date": "2026-12-02",
+      "retrieved_date": "2026-12-03",
+      "integration_state": "REFERENCE_ONLY",
+      "inspection": "USER_SUPPLIED_EXCERPT_NO_CANONICAL_URL",
+      "content_integrity": "UNPINNED_SOCIAL_TEXT",
+      "license_posture": "COPYRIGHTED_THREAD_MINIMAL_FACTS_ONLY",
+      "claim_status": "AUTHOR_CLAIMS_NOT_INDEPENDENTLY_VALIDATED",
+      "unverified_claim_classes": [
+        "bounty_revenue",
+        "model_performance",
+        "step_and_token_counts",
+        "fault_injection_counts",
+        "harness_success_rate"
+      ],
+      "adopted_patterns": [
+        "memory_requires_saved_run_and_working_control",
+        "memory_atoms_have_death_conditions",
+        "command_class_and_context_reread_telemetry",
+        "cold_triager_component_owner_and_replay_roles",
+        "deterministic_mechanical_gates_model_judgment_for_ambiguity"
+      ]
     }
   ],
   "global_blocked_operations": [
